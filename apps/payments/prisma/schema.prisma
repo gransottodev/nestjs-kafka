@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client/payments"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement())
+  orderId   Int
+  clientId  Int
+  amount    Int
+  createdAt DateTime      @default(now())
+  status    PaymentStatus
+
+  @@map("payments")
+}
+
+enum PaymentStatus {
+  APPROVED
+  REJECTED
+}
